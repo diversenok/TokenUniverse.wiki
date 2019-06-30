@@ -2,18 +2,18 @@
 
 Otherwise `NtSetInformationToken` returns `STATUS_INVALID_INFO_CLASS`.
 
-TokenInformationClass      | Value | Documented | Implemented | Privilege              | Comment | 
--------------------------- |:-----:|:----------:|:-----------:|:----------------------:| ------- |
-TokenOwner                 | 4     |     +      |             | No?                    | 
-TokenPrimaryGroup          | 5     |     +      |             | No?                    | 
-TokenDefaultDacl           | 6     |     +      |             | No                     | 
-TokenSessionId             | 12    |     +      |      ✓      | SeTcbPrivilege         | 
-TokenSessionReference      | 14    |            |             | SeTcbPrivilege         | Is not gettable?                                          
-TokenAuditPolicy           | 16    |            |             | SeTcbPrivilege         | 
-TokenOrigin                | 17    |     +      |             | SeTcbPrivilege         | 
-TokenLinkedToken           | 19    |            |             | SeCreateTokenPrivilege | Links logon sessions                     
-TokenVirtualizationAllowed | 23    |            |             | SeCreateTokenPrivilege | 
-TokenVirtualizationEnabled | 24    |            |             | No?                    | 
-TokenIntegrityLevel        | 25    |     ±      |      ✓      | No ↓, SeTcbPrivilege ↑ | 
-TokenUIAccess              | 26    |            |      ✓      | SeTcbPrivilege         | 
-TokenMandatoryPolicy       | 27    |            |      ✓      | SeTcbPrivilege         | 
+Info class            | Value | Implemented | Privilege    | Comment | 
+--------------------- |:-----:|:-----------:|:------------:| ------- |
+Owner                 | 4     |      ✓      | No           | Only User and Groups marked as Owners
+PrimaryGroup          | 5     |      ✓      | No           | Any Group from the token
+DefaultDacl           | 6     |             | No           | 
+SessionId             | 12    |      ✓      | Tcb          | Does not check session for existence
+SessionReference      | 14    |      -      | Tcb          | Dereferences logon session
+AuditPolicy           | 16    |      ✓      | Tcb          | Per-user auditing policy
+Origin                | 17    |      ✓      | Tcb          | Origination logon session LUID. Can be set only once
+LinkedToken           | 19    |             | Create Token | Links logon sessions, changes elevation
+VirtualizationAllowed | 23    |      ✓      | Create Token | 
+VirtualizationEnabled | 24    |      ✓      | No           | 
+IntegrityLevel        | 25    |      ✓      | No ↓, Tcb ↑  | 
+UIAccess              | 26    |      ✓      | No ↓, Tcb ↑  | 
+MandatoryPolicy       | 27    |      ✓      | Tcb          | 
